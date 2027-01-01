@@ -53,6 +53,57 @@ cleaned = ""
 '''
 #__________________________________________________________________
 
+'''
+Read n, then n full names. Convert each to "Last, F.M." format and print all names sorted alphabetically.
+Initials = first letter of every name part EXCEPT the last, each followed by a dot, joined with NO spaces.
+'''
+n=int(input())
+result=[]
+for _ in range(n):
+    names=input().split()
+    first=names[-1]
+    for p in names:
+        initials = [p[0] + "." for p in names[:-1]]
+    result.append(first + ", " + initials)
+
+result.sort()
+for name in result:
+    print(name)
+#________________________________________________________________
+
+'''
+employee_list = [
+    {"employee_id": 1, "tasks_completed": 30, "hours_worked": 40},
+    {"employee_id": 2, "tasks_completed": 60, "hours_worked": 90},
+    {"employee_id": 3, "tasks_completed": 60, "hours_worked": 100},
+    {"employee_id": 4, "tasks_completed": 50, "hours_worked": 100},
+    {"employee_id": 5, "tasks_completed": 10, "hours_worked": 30},
+]
+
+"total_tasks_completed"	Sum of all tasks
+"most_efficient_employee"	employee_id of highest efficiency = tasks / hours; tie → higher tasks_completed wins
+"sort_by_hours_worked"	List of employee_ids sorted by hours descending; tie → tasks descending
+"productive_team_members"	IDs with tasks_completed >= 20, original order preserved
+'''
+def process_employees(employee_list, request):
+    if request=="total_tasks_completed":
+        return sum(item["tasks_completed"]  for item in process_employees)
+    
+    if request=="most_efficient_employee":
+        best=max(employee_list, key = lambda item: 
+                 (item["tasks_completed"]/item["hours_worked"], item["tasks_completed"]))
+        return best["employee_id"]
+    
+    if request == "sort_by_hours_worked":
+        ranked=sorted(employee_list, key = lambda item: 
+                      (-item["hours_worked"], -item["tasks_completed"]))
+        return [item["employee_id"] for item in ranked]
+
+    if request == "productive_team_members":
+        return [e["employee_id"] for e in employee_list if e["tasks_completed"] >= 20]
+
+
+    
 
 
 
